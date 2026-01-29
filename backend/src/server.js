@@ -5,7 +5,7 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    // Wait for DB connection first
+
     await connectDB();
     
     app.listen(PORT, () => {

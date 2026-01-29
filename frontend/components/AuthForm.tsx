@@ -19,7 +19,7 @@ export default function AuthForm({ type }: AuthFormProps) {
     try {
       const endpoint = type === 'login' ? '/login' : '/register';
       
-      // Ensure this matches your backend PORT exactly
+    
       const res = await fetch(`http://localhost:5000/api/auth${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -37,7 +37,7 @@ export default function AuthForm({ type }: AuthFormProps) {
       
       router.push('/dashboard');
     } catch (err: any) {
-      // If server is down, fetch throws a generic "Failed to fetch"
+      
       const errorMessage = err.message === "Failed to fetch" 
         ? "Cannot connect to server. Is the backend running?" 
         : err.message;

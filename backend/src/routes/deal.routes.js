@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Deal = require('../models/Deal');
 
-// GET all deals
+
 router.get('/', async (req, res) => {
   try {
     const deals = await Deal.find();
@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET a single deal by ID
+
 router.get('/:id', async (req, res) => {
   try {
     const deal = await Deal.findById(req.params.id);

@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { LogOut, ExternalLink, ShieldCheck, CreditCard, LayoutGrid } from 'lucide-react';
+import VerifyUser from '@/components/VerifyUser';
 
 export default function DashboardPage() {
   const [userData, setUserData] = useState<any>(null);
-  const [claims, setClaims] = useState([]);
+  const [claims, setClaims] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -31,7 +32,11 @@ export default function DashboardPage() {
         }
 
         const data = await res.json();
-        setClaims(data);
+        
+        
+        const validClaims = data.filter((c: any) => c.deal !== null);
+        setClaims(validClaims);
+        
         setUserData(JSON.parse(localStorage.getItem('user') || '{}'));
       } catch (err) {
         console.error("Dashboard Load Error");
@@ -59,7 +64,7 @@ export default function DashboardPage() {
         className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-900/40 p-8 rounded-3xl border border-slate-800"
       >
         <div className="flex items-center gap-6">
-          <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-2xl font-bold shadow-xl shadow-blue-500/10">
+          <div className="h-20 w-20 rounded-2xl bg-linear-to-br from-blue-600 to-violet-600 flex items-center justify-center text-2xl font-bold shadow-xl shadow-blue-500/10 text-white">
             {userData?.name?.charAt(0)}
           </div>
           <div>
@@ -67,12 +72,12 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2 mt-1">
               <span className="text-slate-400 text-sm">{userData?.email}</span>
               <span className="h-1 w-1 rounded-full bg-slate-700" />
-              <div className="flex items-center gap-1">
-                <ShieldCheck className={`w-4 h-4 ${userData?.isVerified ? "text-emerald-400" : "text-amber-400"}`} />
-                <span className={`text-xs font-semibold ${userData?.isVerified ? "text-emerald-400" : "text-amber-400"}`}>
-                  {userData?.isVerified ? 'Verified Founder' : 'Pending Verification'}
-                </span>
-              </div>
+              <VerifyUser
+                isVerified={userData?.isVerified} 
+                onVerificationSuccess={() => {
+                  setUserData({ ...userData, isVerified: true });
+                }} 
+              />
             </div>
           </div>
         </div>
@@ -88,7 +93,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
         <StatCard title="Total Perks" value={claims.length} icon={<LayoutGrid className="text-blue-400" />} />
         <StatCard title="Unlocked" value={approvedCount} icon={<ShieldCheck className="text-emerald-400" />} />
-        <StatCard title="Saved" value={`$${claims.length * 150}`} icon={<CreditCard className="text-violet-400" />} />
+        <StatCard title="Estimated Savings" value={`$${claims.length * 150}`} icon={<CreditCard className="text-violet-400" />} />
       </div>
 
       <div className="flex items-center justify-between mb-6">
@@ -107,12 +112,13 @@ export default function DashboardPage() {
           >
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-blue-400 border border-slate-700">
-                {claim.deal.title.charAt(0)}
+                
+                {claim.deal?.title?.charAt(0) || '?'}
               </div>
               <div>
-                <h3 className="font-bold text-slate-100">{claim.deal.title}</h3>
+                <h3 className="font-bold text-slate-100">{claim.deal?.title || 'Unknown Perk'}</h3>
                 <p className="text-slate-500 text-sm flex items-center gap-1">
-                  {claim.deal.partnerName} 
+                  {claim.deal?.partnerName || 'Unknown Partner'} 
                   <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </p>
               </div>

@@ -6,7 +6,7 @@ const dealSchema = new mongoose.Schema({
   partnerName: String,
   category: String,
   isLocked: { type: Boolean, default: false },
-  benefitValue: String, // e.g., "$5000 Credits"
+  benefitValue: String, 
 }, { timestamps: true });
 
 module.exports = mongoose.model('Deal', dealSchema);

@@ -6,7 +6,6 @@ import { useRef } from "react";
 function Scene() {
   const meshRef = useRef<any>(null);
 
-  // Slow rotation logic
   useFrame((state) => {
     if (meshRef.current) {
       meshRef.current.rotation.x = state.clock.getElapsedTime() * 0.2;
@@ -16,20 +15,21 @@ function Scene() {
 
   return (
     <>
-      <ambientLight intensity={1} />
-      <directionalLight position={[10, 10, 5]} intensity={2} />
-      <pointLight position={[-10, -10, -10]} color="#3b82f6" intensity={5} />
+      <ambientLight intensity={1.5} />
+      <directionalLight position={[10, 10, 5]} intensity={2.5} />
+      <pointLight position={[-10, -10, -10]} color="#3b82f6" intensity={8} />
       
-      <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-        <Sphere ref={meshRef} args={[1, 64, 64]} scale={2.5}>
+      <Float speed={3} rotationIntensity={1.5} floatIntensity={2.5}>
+       
+        <Sphere ref={meshRef} args={[1, 128, 128]} scale={4.0}>
           <MeshDistortMaterial
             color="#3b82f6"
-            speed={3}
-            distort={0.4}
+            speed={4}
+            distort={0.45}
             radius={1}
-            emissive="#1e3a8a"
-            roughness={0.2}
-            metalness={0.8}
+            emissive="#1d4ed8"
+            roughness={0.1}
+            metalness={0.9}
           />
         </Sphere>
       </Float>
@@ -39,8 +39,10 @@ function Scene() {
 
 export default function HeroVisual() {
   return (
-    <div className="h-[400px] w-full cursor-pointer">
-      <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+   
+    <div className="h-[450px] md:h-700px w-full  active:cursor-grabbing">
+    
+      <Canvas camera={{ position: [0, -1, 8], fov: 70 }}>
         <Scene />
       </Canvas>
     </div>

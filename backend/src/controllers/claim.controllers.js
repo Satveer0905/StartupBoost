@@ -7,14 +7,14 @@ exports.createClaim = async (req, res) => {
   try {
     const deal = await Deal.findById(dealId);
     
-    // Check if user is eligible for locked deals
+    
     if (deal.isLocked && !req.user.isVerified) {
       return res.status(403).json({ message: 'Account verification required for this deal' });
     }
 
-    // Save data to MongoDB
+  
     const claim = await Claim.create({
-      user: req.user._id, // Attached by auth middleware
+      user: req.user._id,
       deal: dealId,
       status: 'pending'
     });

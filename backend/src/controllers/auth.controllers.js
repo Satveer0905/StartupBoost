@@ -6,8 +6,7 @@ const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 };
 
-// @desc    Register new user
-// @route   POST /api/auth/register
+
 exports.registerUser = async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -31,8 +30,7 @@ exports.registerUser = async (req, res) => {
   }
 };
 
-// @desc    Authenticate user & get token
-// @route   POST /api/auth/login
+
 exports.loginUser = async (req, res) => {
   const { email, password } = req.body;
 
