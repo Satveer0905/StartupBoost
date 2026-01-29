@@ -95,6 +95,7 @@ export default function LandingPage() {
 
     
       <section className="py-12 bg-slate-900/20 border-y border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto flex justify-center items-center font-bold text-3xl mb-5 text-gray-400 pb-5"> Our Partners & Collaborations</div>
         <div className="flex justify-around items-center opacity-30 grayscale gap-12 px-6">
         
            <span className="text-2xl font-bold">AMAZON</span>
