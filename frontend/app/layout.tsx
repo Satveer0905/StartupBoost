@@ -1,9 +1,15 @@
 import './globals.css';
 import { Inter } from 'next/font/google';
+import { cookies } from 'next/headers'; 
+
+export const dynamic = 'force-dynamic';
 
 const inter = Inter({ subsets: ['latin'] });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const isLoggedIn = cookieStore.has('session-token'); 
+
   return (
     <html lang="en">
       <body className={`${inter.className} bg-slate-950 text-white min-h-screen flex flex-col`}>
@@ -11,10 +17,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
             <a href="/">StartupBoost</a>
           </h1>
-          <div className="space-x-6 text-sm font-medium">
+          <div className="space-x-6 text-sm font-medium flex items-center">
             <a href="/deals" className="hover:text-blue-400 transition">Deals</a>
             <a href="/dashboard" className="hover:text-blue-400 transition">Dashboard</a>
-            <a href="/auth/login" className="bg-blue-600 px-4 py-2 rounded-lg">Login</a>
+            
+            {isLoggedIn ? (
+              <a 
+                href="/api/auth/logout" 
+                className="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg transition"
+              >
+                Logout
+              </a>
+            ) : (
+              <a 
+                href="/auth/login" 
+                className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg transition"
+              >
+                Login
+              </a>
+            )}
           </div>
         </nav>
 

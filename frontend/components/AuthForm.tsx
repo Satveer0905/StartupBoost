@@ -17,21 +17,32 @@ export default function AuthForm({ type }: AuthFormProps) {
     setLoading(true);
     
     try {
-      const endpoint = type === 'login' ? '/auth/login' : '/auth/register';
-      const res = await fetch(`http://localhost:5000/api${endpoint}`, {
+      const endpoint = type === 'login' ? '/login' : '/register';
+      
+      // Ensure this matches your backend PORT exactly
+      const res = await fetch(`http://localhost:5000/api/auth${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message);
+      
+      if (!res.ok) {
+        throw new Error(data.message || "Authentication failed");
+      }
 
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data));
-      router.push('/deals');
+      
+      router.push('/dashboard');
     } catch (err: any) {
-      alert(err.message);
+      // If server is down, fetch throws a generic "Failed to fetch"
+      const errorMessage = err.message === "Failed to fetch" 
+        ? "Cannot connect to server. Is the backend running?" 
+        : err.message;
+        
+      alert(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -43,7 +54,7 @@ export default function AuthForm({ type }: AuthFormProps) {
       animate={{ opacity: 1, scale: 1 }}
       className="w-full max-w-md p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl"
     >
-      <h2 className="text-3xl font-bold mb-6 text-center">
+      <h2 className="text-3xl font-bold mb-6 text-center text-white">
         {type === 'login' ? 'Welcome Back' : 'Join the Club'}
       </h2>
       
@@ -54,7 +65,8 @@ export default function AuthForm({ type }: AuthFormProps) {
             <input 
               type="text"
               required
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+              value={formData.name}
               onChange={(e) => setFormData({...formData, name: e.target.value})}
             />
           </div>
@@ -65,7 +77,8 @@ export default function AuthForm({ type }: AuthFormProps) {
           <input 
             type="email"
             required
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"
+            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+            value={formData.email}
             onChange={(e) => setFormData({...formData, email: e.target.value})}
           />
         </div>
@@ -75,7 +88,8 @@ export default function AuthForm({ type }: AuthFormProps) {
           <input 
             type="password"
             required
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"
+            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+            value={formData.password}
             onChange={(e) => setFormData({...formData, password: e.target.value})}
           />
         </div>
@@ -92,9 +106,13 @@ export default function AuthForm({ type }: AuthFormProps) {
 
       <p className="mt-6 text-center text-slate-400 text-sm">
         {type === 'login' ? "Don't have an account?" : "Already have an account?"}
-        <a href={type === 'login' ? '/auth/register' : '/auth/login'} className="text-blue-400 ml-1 hover:underline">
+        <button 
+          type="button"
+          onClick={() => router.push(type === 'login' ? '/auth/register' : '/auth/login')}
+          className="text-blue-400 ml-1 hover:underline cursor-pointer"
+        >
           {type === 'login' ? 'Register here' : 'Login here'}
-        </a>
+        </button>
       </p>
     </motion.div>
   );

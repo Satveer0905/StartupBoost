@@ -26,7 +26,7 @@ export default function LandingPage() {
         
         <div className="flex gap-4 justify-center">
           <button className="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-slate-200 transition">
-            Explore Deals
+             <a href="/deals">Explore Deals</a> 
           </button>
           <button className="border border-slate-700 px-8 py-3 rounded-full font-bold hover:bg-slate-900 transition">
             Partner with Us

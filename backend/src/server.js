@@ -3,10 +3,18 @@ const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
 
-// 1. Connect to Database
-connectDB();
+const startServer = async () => {
+  try {
+    // Wait for DB connection first
+    await connectDB();
+    
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error.message);
+    process.exit(1);
+  }
+};
 
-// 2. Start Listening
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+startServer();
